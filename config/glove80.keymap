@@ -4,13 +4,13 @@
  * SPDX-License-Identifier: MIT
  */
 
+#include <dt-bindings/zmk/mouse.h>
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/bt.h>
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/outputs.h>
 #include <dt-bindings/zmk/pointing.h>
 #include <dt-bindings/zmk/rgb.h>
-#include <dt-bindings/zmk/mouse.h>
 
 #define HYPER LC(LS(LG(LALT)))
 
@@ -31,7 +31,7 @@
             label = "LAYER_TAP_DANCE";
             #binding-cells = <0>;
             tapping-term-ms = <200>;
-            bindings = <&mo 2>, <&to 2>;
+            bindings = <&mo 0>, <&to 0>;
         };
 
         magic: magic_hold_tap {
@@ -142,34 +142,23 @@
             // | MAGIC | HOME| END | LEFT | RIGHT|      | BSPC  | DEL   | LALT  | | RALT  | RET   | SPACE |      |  UP   | DOWN  |  [   |   ]   | PGDN |
 
             bindings = <
-&kp F1      &kp F2                     &kp F3                        &kp F4                             &kp F5                                                                                                                                                                                 &kp F6                           &kp F7                            &kp F8                        &kp F9                             &kp F10
-&kp EQUAL   &kp N1                     &kp N2                        &kp N3                             &kp N4                             &kp N5                                                                                                                              &kp N6          &kp N7                           &kp N8                            &kp N9                        &kp N0                             &kp MINUS
-&kp DELETE  &kp Q                      &kp W                         &kp E                              &kp R                              &kp T                                                                                                                               &kp Y           &kp U                            &kp I                             &kp O                         &kp P                              &kp BSLH
-&kp ESC     &balanced_mod_tap LMETA A  &balanced_mod_tap LEFT_ALT S  &balanced_mod_tap LEFT_CONTROL D   &balanced_mod_tap LEFT_SHIFT F     &tap_layer 5 G                                                                                                                      &tap_layer 5 H  &balanced_mod_tap RIGHT_SHIFT J  &balanced_mod_tap LEFT_CONTROL K  &balanced_mod_tap LEFT_ALT L  &balanced_mod_tap RIGHT_META SEMI  &kp SQT
-&kp GRAVE   &tap_layer 9 Z             &kp X                         &balanced_mod_tap LS(LA(LCTRL)) C  &balanced_mod_tap LA(LS(LCTRL)) V  &kp B           &kp LC(SPACE)       &kp LS(LA(LG(LCTRL)))   &none            &none  &none                   &kp LC(SPACE)           &kp N           &kp M                            &kp COMMA                         &kp DOT                       &tap_layer 9 SLASH                 &kp PG_UP
-&magic 3 0  &kp K_UNDO                 &kp K_CUT                     &kp K_COPY                         &kp K_PASTE                                        &tap_layer 6 SPACE  &tap_layer 8 LA(SPACE)  &kp LC(LS(TAB))  &to 1  &tap_layer 7 LC(ENTER)  &tap_layer 6 BACKSPACE                  &kp LEFT                         &kp DOWN                          &kp UP_ARROW                  &kp RIGHT                          &kp PG_DN
+&kp F1      &kp F2                     &kp F3                        &kp F4                             &kp F5                                                                                                                                                                                     &kp F6                           &kp F7                            &kp F8                        &kp F9                             &kp F10
+&kp EQUAL   &kp N1                     &kp N2                        &kp N3                             &kp N4                             &kp N5                                                                                                                                  &kp N6          &kp N7                           &kp N8                            &kp N9                        &kp N0                             &kp MINUS
+&kp DELETE  &kp Q                      &kp W                         &kp E                              &kp R                              &kp T                                                                                                                                   &kp Y           &kp U                            &kp I                             &kp O                         &kp P                              &kp BSLH
+&kp ESC     &balanced_mod_tap LMETA A  &balanced_mod_tap LEFT_ALT S  &balanced_mod_tap LEFT_CONTROL D   &balanced_mod_tap LEFT_SHIFT F     &tap_layer 4 G                                                                                                                          &tap_layer 4 H  &balanced_mod_tap RIGHT_SHIFT J  &balanced_mod_tap LEFT_CONTROL K  &balanced_mod_tap LEFT_ALT L  &balanced_mod_tap RIGHT_META SEMI  &kp SQT
+&kp GRAVE   &tap_layer 7 Z             &kp X                         &balanced_mod_tap LS(LA(LCTRL)) C  &balanced_mod_tap LA(LS(LCTRL)) V  &kp B           &kp LC(SPACE)       &kp LS(LA(LG(LCTRL)))     &none            &to 1  &none                     &kp LC(SPACE)           &kp N           &kp M                            &kp COMMA                         &kp DOT                       &tap_layer 7 SLASH                 &kp PG_UP
+&magic 2 0  &kp K_UNDO                 &kp K_CUT                     &kp K_COPY                         &kp K_PASTE                                        &tap_layer 4 SPACE  &tap_layer (6) LA(SPACE)  &kp LC(LS(TAB))  &to 1  &tap_layer (5) LC(ENTER)  &tap_layer 4 BACKSPACE                  &kp LEFT                         &kp DOWN                          &kp UP_ARROW                  &kp RIGHT                          &kp PG_DN
             >;
         };
 
         mac_base {
             bindings = <
-&kp F1      &kp F2                            &kp F3                        &kp F4                         &kp F5                                                                                                                                                                                  &kp F6                           &kp F7                         &kp F8                        &kp F9                               &kp F10
+&none       &none                             &kp F3                        &kp F4                         &kp F5                                                                                                                                                                                  &kp F6                           &kp F7                         &kp F8                        &kp F9                               &kp F10
 &kp EQUAL   &kp N1                            &kp N2                        &kp N3                         &kp N4                          &kp N5                                                                                                                                  &kp N6          &kp N7                           &kp N8                         &kp N9                        &kp N0                               &kp MINUS
 &kp DELETE  &kp Q                             &kp W                         &kp E                          &kp R                           &kp T                                                                                                                                   &kp Y           &kp U                            &kp I                          &kp O                         &kp P                                &kp BSLH
-&kp ESC     &balanced_mod_tap LEFT_CONTROL A  &balanced_mod_tap LEFT_ALT S  &balanced_mod_tap LEFT_META D  &balanced_mod_tap LEFT_SHIFT F  &tap_layer 5 G                                                                                                                          &tap_layer 5 H  &balanced_mod_tap RIGHT_SHIFT J  &balanced_mod_tap LEFT_META K  &balanced_mod_tap LEFT_ALT L  &balanced_mod_tap LEFT_CONTROL SEMI  &kp SQT
-&kp GRAVE   &tap_layer 9 Z                    &kp X                         &kp C                          &kp V                           &kp B           &kp LA(LC(LSHFT))   &kp LS(LA(LG(LCTRL)))  &layer_td        &to 0        &kp LA(LS(LG(LCTRL)))  &kp LA(LC(LEFT_SHIFT))  &kp N           &kp M                            &kp COMMA                      &kp DOT                       &tap_layer 9 SLASH                   &kp PG_UP
-&magic 3 0  &kp K_UNDO                        &kp K_CUT                     &kp K_COPY                     &kp K_PASTE                                     &tap_layer 6 SPACE  &tap_layer 8 TAB       &kp LC(LS(TAB))  &kp LC(TAB)  &tap_layer 7 ENTER     &tap_layer 6 BACKSPACE                  &kp LEFT                         &kp DOWN                       &kp UP_ARROW                  &kp RIGHT                            &kp PG_DN
-            >;
-        };
-
-        lower_layer {
-            bindings = <
-&kp C_BRI_DN  &kp C_BRI_UP  &kp C_PREV  &kp C_NEXT  &kp C_PP                                                                         &kp C_MUTE  &kp C_VOL_DN  &kp C_VOL_UP   &none            &kp PAUSE_BREAK
-&trans        &none         &none       &none       &none      &kp HOME                                                   &kp LPAR   &kp KP_NUM  &kp KP_EQUAL  &kp KP_DIVIDE  &kp KP_MULTIPLY  &kp PSCRN
-&trans        &none         &none       &kp UP      &none      &kp END                                                    &kp RPAR   &kp KP_N7   &kp KP_N8     &kp KP_N9      &kp KP_MINUS     &kp SLCK
-&trans        &none         &kp LEFT    &kp DOWN    &kp RIGHT  &kp PG_UP                                                  &kp PRCNT  &kp KP_N4   &kp KP_N5     &kp KP_N6      &kp KP_PLUS      &none
-&trans        &kp K_CMENU   &none       &kp F11     &kp F12    &kp PG_DN  &trans  &trans  &to 0   &trans  &trans  &trans  &kp COMMA  &kp KP_N1   &kp KP_N2     &kp KP_N3      &kp KP_ENTER     &trans
-&trans        &kp CAPS      &kp INS     &kp F11     &kp F12               &trans  &trans  &trans  &trans  &trans  &trans             &kp KP_N0   &kp KP_N0     &kp KP_DOT     &kp KP_ENTER     &trans
+&kp ESC     &balanced_mod_tap LEFT_CONTROL A  &balanced_mod_tap LEFT_ALT S  &balanced_mod_tap LEFT_META D  &balanced_mod_tap LEFT_SHIFT F  &tap_layer 4 G                                                                                                                          &tap_layer 4 H  &balanced_mod_tap RIGHT_SHIFT J  &balanced_mod_tap LEFT_META K  &balanced_mod_tap LEFT_ALT L  &balanced_mod_tap LEFT_CONTROL SEMI  &kp SQT
+&kp GRAVE   &tap_layer 7 Z                    &kp X                         &kp C                          &kp V                           &kp B           &kp LA(LC(LSHFT))   &kp LS(LA(LG(LCTRL)))  &layer_td        &to 0        &kp LA(LS(LG(LCTRL)))  &kp LA(LC(LEFT_SHIFT))  &kp N           &kp M                            &kp COMMA                      &kp DOT                       &tap_layer 7 SLASH                   &kp PG_UP
+&magic 2 0  &kp K_UNDO                        &kp K_CUT                     &kp K_COPY                     &kp K_PASTE                                     &tap_layer 4 SPACE  &tap_layer 6 TAB       &kp LC(LS(TAB))  &kp LC(TAB)  &tap_layer 5 ENTER     &tap_layer 4 BACKSPACE                  &kp LEFT                         &kp DOWN                       &kp UP_ARROW                  &kp RIGHT                            &kp PG_DN
             >;
         };
 
@@ -180,18 +169,7 @@
 &none        &rgb_ug RGB_SPI  &rgb_ug RGB_SAI  &rgb_ug RGB_HUI  &rgb_ug RGB_BRI  &rgb_ug RGB_TOG                                                   &none  &none  &none  &none  &none  &none
 &bootloader  &rgb_ug RGB_SPD  &rgb_ug RGB_SAD  &rgb_ug RGB_HUD  &rgb_ug RGB_BRD  &rgb_ug RGB_EFF                                                   &none  &none  &none  &none  &none  &bootloader
 &sys_reset   &none            &none            &none            &none            &none            &bt_2  &bt_3  &none         &none  &none  &none  &none  &none  &none  &none  &none  &sys_reset
-&none        &none            &none            &none            &none                             &bt_0  &bt_1  &out OUT_USB  &none  &none  &none         &none  &none  &none  &none  &to 4
-            >;
-        };
-
-        factory_test_layer {
-            bindings = <
-&kp N0  &kp N6  &kp N2  &kp N8  &kp N4                                                                  &kp N4  &kp N8  &kp N2  &kp N6  &kp N0
-&kp N1  &kp N7  &kp N3  &kp N9  &kp N5  &kp N0                                                  &kp N0  &kp N5  &kp N9  &kp N3  &kp N7  &kp N1
-&kp N2  &kp N8  &kp N4  &kp N0  &kp N6  &kp N1                                                  &kp N1  &kp N6  &kp N0  &kp N4  &kp N8  &kp N2
-&kp N3  &kp N9  &kp N5  &kp N1  &kp N7  &kp N2                                                  &kp N2  &kp N7  &kp N1  &kp N5  &kp N9  &kp N3
-&kp N4  &kp N0  &kp N6  &kp N2  &kp N8  &kp N3  &kp N4  &kp N5  &kp N6  &kp N6  &kp N5  &kp N4  &kp N3  &kp N8  &kp N2  &kp N6  &kp N0  &kp N4
-&kp N5  &kp N1  &kp N7  &kp N3  &kp N9          &kp N7  &kp N8  &kp N9  &kp N9  &kp N8  &kp N7          &kp N9  &kp N3  &kp N7  &kp N1  &kp N5
+&none        &none            &none            &none            &none                             &bt_0  &bt_1  &out OUT_USB  &none  &none  &none         &none  &none  &none  &none  &to 3
             >;
         };
 
@@ -243,10 +221,21 @@
             bindings = <
 &none  &none         &none       &none        &none                                                                                 &none              &none            &none                 &none                 &none
 &none  &none         &none       &none        &none       &none                                                         &none       &none              &none            &none                 &none                 &none
-&none  &none         &none       &none        &none       &none                                                         &none       &none              &none            &none                 &none                 &none
+&none  &bootloader   &none       &none        &none       &none                                                         &none       &none              &none            &none                 &none                 &none
 &none  &kp C_REWIND  &kp C_PREV  &kp C_PAUSE  &kp C_NEXT  &kp C_FAST_FORWARD                                            &kp K_MUTE  &kp C_VOLUME_DOWN  &kp C_VOLUME_UP  &kp C_BRIGHTNESS_DEC  &kp C_BRIGHTNESS_INC  &none
 &none  &none         &none       &none        &none       &none               &none  &none  &none  &none  &none  &none  &none       &none              &none            &none                 &none                 &none
 &none  &none         &none       &none        &none                           &none  &none  &none  &none  &none  &none              &none              &none            &none                 &none                 &none
+            >;
+        };
+
+        factory_test_layer {
+            bindings = <
+&kp N0  &kp N6  &kp N2  &kp N8  &kp N4                                                                  &kp N4  &kp N8  &kp N2  &kp N6  &kp N0
+&kp N1  &kp N7  &kp N3  &kp N9  &kp N5  &kp N0                                                  &kp N0  &kp N5  &kp N9  &kp N3  &kp N7  &kp N1
+&kp N2  &kp N8  &kp N4  &kp N0  &kp N6  &kp N1                                                  &kp N1  &kp N6  &kp N0  &kp N4  &kp N8  &kp N2
+&kp N3  &kp N9  &kp N5  &kp N1  &kp N7  &kp N2                                                  &kp N2  &kp N7  &kp N1  &kp N5  &kp N9  &kp N3
+&kp N4  &kp N0  &kp N6  &kp N2  &kp N8  &kp N3  &kp N4  &kp N5  &kp N6  &kp N6  &kp N5  &kp N4  &kp N3  &kp N8  &kp N2  &kp N6  &kp N0  &kp N4
+&kp N5  &kp N1  &kp N7  &kp N3  &kp N9          &kp N7  &kp N8  &kp N9  &kp N9  &kp N8  &kp N7          &kp N9  &kp N3  &kp N7  &kp N1  &kp N5
             >;
         };
     };
